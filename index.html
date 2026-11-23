@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiba Gharib — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: curious, serious young engineer with a playful streak; water, wind and depth.
+   IDEA: the page is a flow field. Wind turns turbines, a droplet carries her story downstream, a diver goes deep.
+   PICTURE: live 3D wind farm with streamlines that bend around the cursor like flow around a cylinder.
+   COLOUR and TYPE: deep teal dominant, limestone support, terracotta accent; Syne + Manrope, Reem Kufi for Arabic.
+   LAYOUT: hero, statement, depth dive, crew of droplet characters, horizontal stream timeline, bento, current project, toolkit, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#061a1c);--bg2:light-dark(#e9e6dc,#0b2629);--ink:light-dark(#0b2e30,#e6efea);
+--mute:light-dark(#4b6466,#9db5b1);--line:light-dark(#d3d6cc,#1c3a3c);--card:light-dark(#ffffff,#0d2a2d);
+--aqua:light-dark(#127f77,#5fd0c5);--terra:#d4552f;--deep:#06191b;--stone:#d8c7a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:Syne,Manrope,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;letter-spacing:-.02em}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--terra);z-index:70}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;align-items:center;white-space:nowrap;
+padding:6px;border-radius:999px;background:rgba(6,25,27,.55);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+nav a{color:#e6efea;text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;transition:background .25s}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+nav .logo{font-family:Syne;font-weight:800;background:var(--terra);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .25s;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--terra);color:#fff}
+.btn.sec{border-color:rgba(255,255,255,.3);color:#eef5f1;background:rgba(255,255,255,.05)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5fd0c5;outline-offset:3px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+#hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:#eef5f1;
+background:linear-gradient(#051c20 0%,#0c3a40 34%,#2f6662 56%,#c98a68 76%,#e9b48a 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,25,27,.9) 0%,rgba(6,25,27,.3) 36%,transparent 58%),linear-gradient(to right,rgba(6,25,27,.5),transparent 50%)}
+.hero-txt{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(32px,7vh,76px)}
+.role{font-size:15px;font-weight:600;color:#9fe3da;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.role i{width:8px;height:8px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 6px rgba(212,85,47,.25);animation:pulse 2.4s infinite}
+.name{font-size:clamp(56px,10vw,150px);font-weight:800;letter-spacing:-.045em;line-height:.9;margin:14px 0 18px}
+.name .clip{display:block;overflow:hidden;padding-bottom:.06em}
+.name .clip span{display:inline-block;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.name .l2{animation-delay:.12s!important}
+.tag{font-size:clamp(17px,1.9vw,20px);max-width:40ch;color:#d4e4df;opacity:0;animation:fade 1s .6s forwards}
+.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;opacity:0;animation:fade 1s .8s forwards}
+@keyframes rise{to{transform:none}}@keyframes fade{to{opacity:1}}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(212,85,47,0)}}
+
+/* statement */
+#stmt{background:var(--bg)}
+.stmt{font-family:Syne;font-weight:700;font-size:clamp(30px,4.6vw,62px);line-height:1.12;letter-spacing:-.02em;max-width:22ch}
+.stmt span{opacity:.14;transition:opacity .35s}
+.stmt span.on{opacity:1}.stmt span.hl.on{color:var(--terra)}
+
+/* depth */
+#depth{position:relative;color:#e6efea;background:#0d4a50;transition:background .2s linear}
+.dwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,80px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.gauge{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:90px 0 40px}
+.gauge h2{font-size:clamp(30px,3.6vw,44px)}
+.meter{position:relative;flex:1;max-height:440px;border-left:2px solid rgba(255,255,255,.25);margin-left:40px}
+.meter .tk{position:absolute;left:-2px;display:flex;align-items:center;gap:10px;font-size:13px;color:#9fc7c1;transform:translateY(-50%);white-space:nowrap}
+.meter .tk::before{content:"";width:14px;height:2px;background:rgba(255,255,255,.35)}
+#diver{position:absolute;left:-38px;top:0;width:76px;transform:translateY(-50%);transition:top .12s linear}
+.dval{font-family:Syne;font-size:clamp(44px,5vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dval small{font-size:.4em;color:#9fc7c1;margin-left:6px}
+.lvl{min-height:85vh;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:60ch;padding:40px 0}
+.lvl .d{font-weight:700;color:#5fd0c5;font-size:15px}
+.lvl h3{font-size:clamp(28px,3.4vw,42px)}
+.lvl p{font-size:18px;color:#c9dcd8}
+.lvl .ex{font-size:15px;color:#e6efea;border-left:3px solid var(--terra);padding:4px 0 4px 14px}
+
+/* crew */
+.crewg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.crew{perspective:1400px;min-height:430px}
+.inner{position:relative;width:100%;height:100%;min-height:430px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.crew.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);background:var(--card);padding:24px;display:flex;flex-direction:column;overflow:hidden}
+.back{transform:rotateY(180deg);background:var(--deep);color:#e6efea;border-color:#1c3a3c}
+.chr{height:190px;display:grid;place-items:center;position:relative;margin:-6px -6px 8px;border-radius:18px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--aqua) 16%,transparent),transparent 65%)}
+.chr svg{height:180px;width:auto;overflow:visible}
+.crew .who{font-size:14px;font-weight:700;color:var(--terra)}
+.crew h3{margin:6px 0 8px}
+.crew p{color:var(--mute);font-size:15px}
+.back p{color:#b5cdc8}
+.back ul{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.flip{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.back .flip{border-color:rgba(255,255,255,.25);color:#e6efea}
+.photo{padding:0}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(6,25,27,.92));color:#fff}
+.photo .flip{position:absolute;right:16px;top:16px;background:rgba(6,25,27,.6);color:#fff;border-color:rgba(255,255,255,.3)}
+.bubble{position:absolute;right:12%;top:10px;background:var(--terra);color:#fff;font-weight:700;padding:6px 14px;border-radius:16px 16px 16px 4px;font-size:17px;transition:opacity .3s,transform .3s}
+.bubble.sw{opacity:0;transform:translateY(-6px)}
+.bubble:lang(ar){font-family:"Reem Kufi",sans-serif}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.bub circle{animation:up 2.6s ease-in infinite}.bub circle:nth-child(2){animation-delay:.9s}.bub circle:nth-child(3){animation-delay:1.7s}
+.crew:hover .bob{animation-duration:1.2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes up{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}
+
+/* story stream */
+#story{position:relative;background:var(--deep);color:#e6efea}
+.pin{padding:clamp(56px,8vw,100px) max(5vw,16px)}
+.track{display:grid;gap:22px;position:relative}
+.intro h2{font-size:clamp(40px,5.5vw,76px);letter-spacing:-.03em}
+.intro p{color:#a9c4bf;margin-top:16px;max-width:34ch;font-size:17px}
+.stop{position:relative;background:#0b2629;border:1px solid #1c3a3c;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.stop .yr{font-family:Syne;font-weight:800;font-size:34px;color:#5fd0c5;line-height:1}
+.stop p{color:#b5cdc8;font-size:15px}
+.stop img{border-radius:14px;width:100%;height:230px;object-fit:cover;margin-top:auto}
+.stop .prize{align-self:flex-start;background:var(--terra);color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.stop.next{border-style:dashed;background:transparent}
+#river{display:none}
+.art{position:relative;height:170px;border-radius:14px;overflow:hidden;background:#0b2e30;flex:none}
+.art svg{display:block;width:100%;height:100%}
+.card .art{margin:-8px -8px 4px;height:auto;aspect-ratio:5/3}.card.half .art{aspect-ratio:2.3/1}.card.big .art{flex:1;min-height:200px;max-height:300px;aspect-ratio:auto;margin:auto 0 0}
+.stop .art{height:230px;margin-top:auto}#story.h .stop .art{height:clamp(140px,26vh,240px)}
+.fl{stroke-dasharray:6 8;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-56}}
+.rot{animation:spin 5s linear infinite}.vx{animation:spin 3s linear infinite}.vx.rev{animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .6s ease-in-out infinite alternate}@keyframes flick{to{transform:scaleY(.8)}}
+.noz{animation:noz 3s ease-in-out infinite alternate}@keyframes noz{to{transform:translateX(60px)}}
+#story.h .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;padding-block:0}
+#story.h .track{display:flex;align-items:stretch;gap:28px;width:max-content;padding:150px 8vw 40px 0;will-change:transform}
+#story.h .intro{width:min(440px,70vw);flex:none;align-self:center}
+#story.h .stop{width:360px;flex:none;max-height:calc(100vh - 220px)}
+#story.h .stop img{height:clamp(140px,26vh,240px)}
+#story.h .stop::before{content:"";position:absolute;left:24px;top:-74px;width:14px;height:14px;border-radius:50%;background:#06191b;border:3px solid #5fd0c5}
+#story.h #river{display:block;position:absolute;left:0;top:0;height:140px;pointer-events:none}
+
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;perspective:1200px}
+.card{position:relative;grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(95,208,197,.18),transparent 45%)}
+.card:hover::before{opacity:1}.card:hover{box-shadow:0 30px 60px -30px rgba(6,25,27,.45)}
+.card.big{grid-column:span 4;grid-row:span 2;background:linear-gradient(150deg,#0b3336,#06191b);color:#e6efea;border-color:#1c3a3c}
+.card.big .ctx,.card.big p{color:#b5cdc8}
+.card.half{grid-column:span 3}
+.card.feat{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:0;align-items:stretch}
+.card.feat img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.card.feat .txt{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:12px}
+.ctx{font-size:13px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge{background:var(--terra);color:#fff;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.card p{color:var(--mute);font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg2);color:var(--ink)}
+.card.big .tags span{background:rgba(255,255,255,.08);color:#e6efea}
+.card.big h3{font-size:clamp(26px,3vw,36px)}
+
+/* now */
+#now{background:var(--bg2)}
+.nowg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bfig{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:#0a2527}
+.bfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.chip.hot{background:var(--terra);border-color:var(--terra);color:#fff}
+
+/* skills */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;margin:28px 0 40px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.row{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite}
+.row.r2{animation-direction:reverse;animation-duration:46s;margin-top:14px}
+.row span{font-family:Syne;font-size:clamp(22px,3vw,34px);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:40px}
+.row span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--terra)}
+.row.r2 span{color:transparent;-webkit-text-stroke:1px var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sk h3{font-size:17px;margin-bottom:10px}.sk p{color:var(--mute);font-size:15px}
+
+#contact{background:var(--deep);color:#e6efea;text-align:center}
+#contact h2{font-size:clamp(40px,7vw,96px);letter-spacing:-.04em;margin:0 auto 18px;max-width:14ch}
+#contact .lead{margin:0 auto;color:#a9c4bf}
+.mail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+footer{background:var(--deep);color:#7f9e99;font-size:13px;padding:22px max(5vw,16px);border-top:1px solid #16393b}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--terra);border-radius:50%;pointer-events:none;z-index:80;transition:width .25s,height .25s,margin .25s,background .25s;display:none}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(212,85,47,.12)}
+@media (pointer:fine){#cur{display:block}}
+@media(max-width:980px){.crewg{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.half{grid-column:span 1}.card.big,.card.feat{grid-column:span 2;grid-row:auto}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dwrap{grid-template-columns:minmax(0,1fr)}.gauge{position:static;height:auto;padding:56px 0 0}.meter,.dval{display:none}.lvl{min-height:auto;padding:28px 0}
+.nowg,.card.feat{grid-template-columns:minmax(0,1fr)}.card.feat .txt{padding:0 24px 24px}.card.feat img{min-height:220px}
+.track{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.crewg,.bento,.sk{grid-template-columns:minmax(0,1fr)}.card.big,.card.feat{grid-column:span 1}
+nav{top:8px}nav a{padding:9px 10px;font-size:13px}nav .hide{display:none}.name{font-size:clamp(52px,15vw,80px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.name .clip span{transform:none}.tag,.cta{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div><div class="grain"></div><div id="cur"></div>
+
+<nav aria-label="Main">
+  <a class="logo" href="#hero">HG</a>
+  <a href="#depth">Depth</a>
+  <a href="#crew">Crew</a>
+  <a class="hide" href="#story">Story</a>
+  <a href="#work">Work</a>
+  <a class="hide" href="#now">Now</a>
+  <a class="hide" href="#contact">Contact</a>
+</nav>
+
+<header id="hero">
+  <canvas id="sky" aria-label="A wind farm and solar field with wind streamlines flowing through it"></canvas>
+  <div class="hero-txt">
+    <p class="role"><i></i>Renewable Energy Engineering · South Mediterranean University, Tunis</p>
+    <h1 class="name"><span class="clip"><span>Hiba</span></span><span class="clip"><span class="l2">Gharib</span></span></h1>
+    <p class="tag">I'm an engineering student drawn to fluid mechanics and to understanding things all the way down.</p>
+    <div class="cta">
+      <a class="btn pri mag" href="#work">See my work</a>
+      <a class="btn sec mag" href="#crew">Meet the crew</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="stmt">
+  <div class="wrap"><p class="stmt" id="stmtp">I don't stop at how something works. I want to know <em>why</em>, where the <em>assumptions</em> break, and what the numbers say when I <em>check</em> them a second time.</p></div>
+</section>
+
+<section id="depth">
+  <div class="dwrap">
+    <div class="gauge">
+      <h2>How deep I go</h2>
+      <div class="dval"><span id="dnum">0</span><small>m</small></div>
+      <div class="meter" id="meter">
+        <span class="tk" style="top:0%">Surface</span><span class="tk" style="top:33.3%">10 m</span><span class="tk" style="top:66.6%">40 m</span><span class="tk" style="top:100%">200 m</span>
+        <div id="diver"></div>
+      </div>
+    </div>
+    <div>
+      <div class="lvl"><span class="d">Surface · what it is</span><h3>The definition on the slide</h3>
+        <p>Every topic starts as a formula. LCOH is the discounted cost of a plant divided by the discounted hydrogen it makes. Most people stop here.</p></div>
+      <div class="lvl"><span class="d">10 m · how it works</span><h3>I build the model myself</h3>
+        <p>At TuNur I wrote a Python tool that sizes a green hydrogen-to-methane chain backwards from demand: electrolysis, CSTR and PFR methanation, storage, then LCOH, NPV and IRR.</p></div>
+      <div class="lvl"><span class="d">40 m · why it holds, or doesn't</span><h3>I rebuild it when the sources don't hold up</h3>
+        <p>When the literature disagreed, I rebuilt the LCOH model twice to fix the source hierarchy and technology assumptions. I also mapped boundary conditions across 31 sources before trusting a single number.</p>
+        <p class="ex">A number is only as good as the assumption under it.</p></div>
+      <div class="lvl"><span class="d">200 m · first principles</span><h3>Back to the physics</h3>
+        <p>Conservation of mass and momentum. It's why I'm studying a reservoir more than 1,100 years old as a flow problem, and why my capstone will be in fluid mechanics.</p>
+        <p>Outside engineering, the same pull takes me to neuroscience and the human sciences: how people think is the most interesting system I know.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="crew">
+  <div class="wrap">
+    <div class="head rv"><h2>Meet the crew</h2><p class="lead" style="max-width:42ch">Six sides of me, each with the evidence behind it. Flip a card to open its file.</p></div>
+    <div class="crewg" id="crewg"></div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="pin">
+    <div class="track" id="track">
+      <svg id="river" aria-hidden="true"></svg>
+      <div class="intro"><h2>The path so far</h2><p>From a baccalaureate in Gafsa to green hydrogen, prize stages and a thousand-year-old reservoir.</p></div>
+      <article class="stop"><span class="yr">2023</span><h3>Baccalaureate, Gafsa</h3><p>Experimental Science at Lycée Privé Ennasser, then straight into engineering.</p><div class="art" data-art="gafsa"></div></article>
+      <article class="stop"><span class="yr">2023–25</span><h3>Preparatory engineering, SMU</h3><p>Two preparatory years at South Mediterranean University. I joined GDG and JCI and became a Makerspace Super User.</p><div class="art" data-art="prep"></div></article>
+      <article class="stop"><span class="yr">2025</span><span class="prize">1st place</span><h3>Best Student Project</h3><p>A machine-learning model that predicts methane production from organic waste.</p><img src="prize-2025.webp" alt="Hiba holding her Best Student Project certificate, 2025" loading="lazy" style="object-position:50% 40%"></article>
+      <article class="stop"><span class="yr">2026</span><span class="prize">2nd place</span><h3>MedTech Project Day</h3><p>Grid4Invest, my smart grid prototype that helps prevent blackouts, placed second at the 8th MedTech Project Day.</p><img src="prize-2026-stage.webp" alt="Hiba on stage with other prize winners at MedTech Project Day 2026" loading="lazy" style="object-position:20% 60%"></article>
+      <article class="stop"><span class="yr">Summer 2026</span><h3>TuNur, SoutH2 Corridor</h3><p>Engineering internship on green hydrogen export, followed by a mentorship with TuNur's CEO.</p><div class="art" data-art="med"></div></article>
+      <article class="stop"><span class="yr">Now</span><h3>Basins and buildings</h3><p>Optimising the structure of the Aghlabid Basins in Kairouan, and researching heat transfer in buildings with a professor.</p><div class="art" data-art="now"></div></article>
+      <article class="stop next"><span class="yr">2028</span><h3>Capstone in fluid mechanics</h3><p>Next: a capstone in fluid mechanics, ideally with a research group in Germany. I'm learning German already.</p><div class="art" data-art="karman"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head rv"><h2>Selected work</h2><p class="lead" style="max-width:40ch">Internship, research and prize-winning projects, from reactor kinetics to grid stability.</p></div>
+    <div class="bento">
+      <article class="card big tilt rv">
+        <div class="ctx"><span>Internship · TuNur · Summer 2026</span></div>
+        <h3>SoutH2 Corridor: green hydrogen to synthetic gas</h3>
+        <ul>
+          <li>Feasibility study for green-hydrogen export via alkaline electrolysis, powered by a hybrid PV + wind + battery system.</li>
+          <li>Modelled methanation in a biological CSTR and a catalytic PFR, using biogenic CO₂ from biomass to make synthetic natural gas.</li>
+          <li>Built a Python dashboard that sizes the system backwards from demand and compares LCOH, NPV and IRR, with ML/regression for storage sizing.</li>
+          <li>Rebuilt the LCOH model twice to get the source hierarchy and technology assumptions right, all grounded in peer-reviewed literature.</li>
+        </ul>
+        <div class="art big-art" data-art="tunur"></div><div class="tags"><span>Python</span><span>Techno-economics</span><span>Reactor modelling</span><span>ML / regression</span></div>
+      </article>
+      <article class="card tilt rv">
+        <div class="art" data-art="heat"></div><div class="ctx"><span>Research · with a professor</span></div>
+        <h3>Heat transfer in buildings</h3>
+        <p>Heat-load analysis to EN 12831 with a 5R1C resistance-capacitance network, live weather from Open-Meteo and NASA POWER, and the cost of a ±1 °C setpoint, turned into a practical HVAC sizing tool.</p>
+        <div class="tags"><span>EN 12831</span><span>RC modelling</span><span>APIs</span></div>
+      </article>
+      <article class="card tilt rv">
+        <div class="art" data-art="methane"></div><div class="ctx"><span>Sophomore project · 2025</span><span class="badge">1st place</span></div>
+        <h3>Predicting methane from organic waste</h3>
+        <p>A machine-learning model that predicts biogas methane yield from organic waste, so it can be planned as a scalable renewable source.</p>
+        <div class="tags"><span>Machine learning</span><span>Biogas</span></div>
+      </article>
+      <article class="card feat rv">
+        <img src="grid4invest.webp" alt="Grid4Invest prototype: solar panels, hand-built inverter boards, a battery and a model city" loading="lazy">
+        <div class="txt">
+          <div class="ctx"><span>Junior project · MedTech Project Day 2026</span><span class="badge">2nd place</span></div>
+          <h3 style="font-size:clamp(26px,3vw,34px)">Grid4Invest: a smart grid that prevents blackouts</h3>
+          <p>Power plants that communicate with each other to stop cascading failures. The prototype runs solar arrays through inverter boards built by hand into a model city, with machine learning in the loop.</p>
+          <p>It's now growing into a platform for renewable grid integration: real-time monitoring, fault detection, forecasting and ROI analysis.</p>
+          <div class="tags"><span>Power electronics</span><span>Inverters</span><span>Smart grid</span><span>ML</span></div>
+        </div>
+      </article>
+      <article class="card half tilt rv">
+        <div class="art" data-art="cork"></div><div class="ctx"><span>Bioenergy case study · team</span></div>
+        <h3>Cork pellets to replace fuel oil</h3>
+        <p>Replacing a fossil-fired system with pellets made from cork-industry residues around Tabarka, counting the energy spent on pelletising in the balance.</p>
+        <div class="tags"><span>Bioenergy</span><span>Energy balance</span></div>
+      </article>
+      <article class="card half tilt rv">
+        <div class="art" data-art="course"></div><div class="ctx"><span>Coursework</span></div>
+        <h3>Portfolio theory and data analysis</h3>
+        <p>A Markowitz efficient frontier, capital market line and utility analysis built in Excel, plus a data-analysis project in Python. These are the finance and data skills behind my techno-economic work.</p>
+        <div class="tags"><span>Excel</span><span>Python</span><span>Finance</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="now">
+  <div class="wrap nowg">
+    <div class="rv">
+      <h2>Current project: the Aghlabid Basins</h2>
+      <p class="lead" style="margin-top:22px">The Aghlabid Basins have stored Kairouan's water for more than eleven centuries. I'm working on optimising their structure, treating them as a fluid-mechanics problem: how water enters, settles and is held, and how the geometry could perform better.</p>
+      <div class="chips"><span class="chip hot">Fluid mechanics</span><span class="chip">Hydraulics</span><span class="chip">Heritage water systems</span><span class="chip">Structural optimisation</span></div>
+    </div>
+    <div class="bfig rv"><canvas id="basin" aria-label="3D model of the two Aghlabid basins with moving water"></canvas></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 class="rv">Toolkit</h2>
+    <div class="marq" aria-hidden="true"><div class="row" id="r1"></div><div class="row r2" id="r2"></div></div>
+    <div class="sk">
+      <div class="rv"><h3>Modelling &amp; analysis</h3><p>MATLAB, PSIM, EN 12831 heat loads, RC thermal networks, reactor modelling (CSTR / PFR), LCOH, NPV and IRR</p></div>
+      <div class="rv"><h3>Programming &amp; data</h3><p>Python, Java, C, HTML, JavaScript, machine learning and regression, weather APIs, prompt engineering</p></div>
+      <div class="rv"><h3>Making &amp; design</h3><p>3D modelling, 3D printing, IoT systems, power electronics prototyping, UX/UI design, web and app development</p></div>
+      <div class="rv"><h3>Working</h3><p>Project management, research synthesis, digital marketing basics, Notion, NotebookLM</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap rv">
+    <h2>Let's move some energy</h2>
+    <p class="lead">Open to research collaborations, internships and a 2028 capstone in fluid mechanics.</p>
+    <div class="mail">
+      <a class="btn pri mag" href="mailto:hibaghrib2@gmail.com">hibaghrib2@gmail.com</a>
+      <button class="btn sec mag" id="copy" type="button">Copy email</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© 2026 Hiba Gharib · Tunis</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer:fine)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/* ---------- droplet characters ---------- */
+const body = (k, back, front) => `<svg viewBox="0 0 120 130" aria-hidden="true">
+<defs><radialGradient id="g${k}" cx="40%" cy="38%" r="72%"><stop offset="0" stop-color="#9ff0e6"/><stop offset="1" stop-color="#168a82"/></radialGradient></defs>
+<ellipse cx="60" cy="124" rx="30" ry="5" fill="rgba(6,25,27,.18)"/>
+<g class="bob">${back}
+<path d="M60 14C60 14 26 58 26 84a34 34 0 0 0 68 0C94 58 60 14 60 14Z" fill="url(#g${k})"/>
+<path d="M42 70q3-11 12-15" stroke="#fff" stroke-width="3.5" fill="none" opacity=".55" stroke-linecap="round"/>
+<g class="eyes"><ellipse cx="50" cy="86" rx="3.6" ry="5" fill="#062124"/><ellipse cx="70" cy="86" rx="3.6" ry="5" fill="#062124"/></g>
+<circle cx="42" cy="96" r="4.5" fill="#d4552f" opacity=".45"/><circle cx="78" cy="96" r="4.5" fill="#d4552f" opacity=".45"/>
+<path d="M53 98q7 6 14 0" stroke="#062124" stroke-width="2.6" fill="none" stroke-linecap="round"/>${front}</g></svg>`;
+const props = {
+  diver: ['<g class="bub" fill="none" stroke="#9ff0e6" stroke-width="2"><circle cx="96" cy="52" r="4"/><circle cx="102" cy="58" r="3"/><circle cx="92" cy="60" r="2.5"/></g>',
+    '<circle cx="60" cy="88" r="23" fill="rgba(255,255,255,.18)" stroke="#d8c7a6" stroke-width="5"/><g fill="#b59f78"><circle cx="60" cy="63" r="2.6"/><circle cx="85" cy="88" r="2.6"/><circle cx="35" cy="88" r="2.6"/><circle cx="60" cy="113" r="2.6"/></g><path d="M80 72q14-8 16-24" stroke="#5a6b6a" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+  builder: ['',
+    '<path d="M33 66q27-36 54 0Z" fill="#e8b23a"/><rect x="27" y="63" width="66" height="7" rx="3.5" fill="#cf9721"/><rect x="57" y="44" width="6" height="20" rx="3" fill="#f3c95c"/><path d="M93 98l10-12" stroke="#168a82" stroke-width="6" stroke-linecap="round"/><g transform="rotate(35 104 78)"><rect x="101" y="66" width="6" height="26" rx="3" fill="#9aa7a6"/><circle cx="104" cy="64" r="7.5" fill="#9aa7a6"/><rect x="101.5" y="56" width="5" height="8" fill="#f4f2ec"/></g>'],
+  analyst: ['<g><rect x="2" y="100" width="6" height="16" rx="1.5" fill="#d8c7a6"/><rect x="10" y="90" width="6" height="26" rx="1.5" fill="#d8c7a6"/><rect x="18" y="78" width="6" height="38" rx="1.5" fill="#d4552f"/><path d="M2 92L12 82L20 70" stroke="#d4552f" stroke-width="2" fill="none"/></g>',
+    '<g fill="rgba(255,255,255,.25)" stroke="#062124" stroke-width="2.4"><circle cx="50" cy="86" r="8.5"/><circle cx="70" cy="86" r="8.5"/></g><path d="M58.5 86h3" stroke="#062124" stroke-width="2.4"/><path d="M27 98l-6-8" stroke="#168a82" stroke-width="6" stroke-linecap="round"/>'],
+  polyglot: ['', '<path d="M30 70q30-22 60 0" stroke="#062124" stroke-width="3" fill="none"/><rect x="24" y="72" width="10" height="16" rx="5" fill="#d4552f"/><rect x="86" y="72" width="10" height="16" rx="5" fill="#d4552f"/>'],
+  founder: ['<path d="M100 120V36" stroke="#d8c7a6" stroke-width="3.5" stroke-linecap="round"/><path d="M100 38h22l-6 10l6 10h-22Z" fill="#d4552f"/><circle cx="110" cy="48" r="2.6" fill="#fff"/>',
+    '<path d="M92 100l8-10" stroke="#168a82" stroke-width="6" stroke-linecap="round"/>'],
+  rider: ['<path d="M6 116a9 9 0 1 1 18 0" stroke="#d8c7a6" stroke-width="4.5" fill="none" stroke-linecap="round"/>',
+    '<path d="M35 70q25-36 50 0Z" fill="#1d2b2c"/><path d="M80 68q14 0 18 7q-10-3-20-3Z" fill="#1d2b2c"/><rect x="34" y="66" width="52" height="5" rx="2.5" fill="#2f4344"/>']
+};
+const crew = [
+  {k:'diver', who:'The Diver', h:'Curiosity that goes to the bottom', p:'I need to understand why, not just what. Surface answers make me restless.',
+   ev:['Rebuilt an LCOH model twice when the sources didn\'t hold up','Mapped boundary conditions across 31 sources before trusting a result','Reads a heritage reservoir as a fluid-mechanics problem','Curious about neuroscience and how people think']},
+  {k:'builder', who:'The Builder', h:'Ideas aren\'t finished until they work', p:'I like the moment a model leaves the screen and has to survive real current, heat and friction.',
+   ev:['Makerspace Super User: guides peers through prototyping and fabrication','Hand-built inverter boards for the Grid4Invest prototype','3D modelling, 3D printing and IoT systems','Earlier internship in fibre optics, HVAC and fluid networks']},
+  {k:'analyst', who:'The Analyst', h:'The engineer who checks the business case', p:'A plant that works but doesn\'t pay won\'t get built, so I learned the money side too.',
+   ev:['LCOH, NPV and IRR techno-economics for green hydrogen','Markowitz frontier and capital market line in Excel','Financial accounting (IFRS) coursework','Drawn to the commercial side of energy: origination and business development']},
+  {k:'polyglot', who:'The Polyglot', h:'Five languages, one curiosity', p:'Click me to say hello.', poly:true,
+   ev:['Arabic: native','French and English','Turkish','German: learning, with an eye on research in Germany']},
+  {k:'founder', who:'The Founder', h:'Building people, not just projects', p:'I started Nafas because I want young people to be conscious, not passive.',
+   ev:['Founded Nafas (نفس), a youth club, and designed its identity','Member of IEEE SMU, JCI SMU and Google Developer Group SMU','Certificate of Appreciation for organising and promoting DevFest Responsible AI']},
+  {k:'rider', who:'Off the clock', h:'Where I reset', p:'Away from equations, you\'ll find me with horses.', photo:true}
+];
+document.getElementById('crewg').innerHTML = crew.map((c, i) => `
+<div class="crew rv" id="c-${c.k}"><div class="inner">
+  <div class="face"><div class="chr"${c.poly ? ' data-poly' : ''}>${c.poly ? '<span class="bubble" lang="ar">مرحبا</span>' : ''}${body(c.k, props[c.k][0], props[c.k][1])}</div>
+    <span class="who">${c.who}</span><h3>${c.h}</h3><p>${c.p}</p>
+    <button class="flip" type="button" aria-controls="c-${c.k}">${c.photo ? 'Show me' : 'Open file'}</button></div>
+  ${c.photo ? `<div class="face back photo"><img src="horses.webp" alt="Two horses, a chestnut and a grey, at a blue gate" loading="lazy"><div class="cap"><h3>Off the clock</h3><p style="color:#d4e4df">Horses: patient, honest and impossible to rush.</p></div><button class="flip" type="button">Back</button></div>`
+  : `<div class="face back"><span class="who">${c.who} · evidence</span><h3 style="margin-top:8px">${c.h}</h3><ul>${c.ev.map(e => `<li>${e}</li>`).join('')}</ul>${c.k === 'diver' ? '<a href="#depth" style="margin-top:14px;color:#5fd0c5;font-weight:700">Dive in</a>' : ''}<button class="flip" type="button">Back</button></div>`}
+</div></div>`).join('');
+document.querySelectorAll('.crew').forEach(c => c.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => c.classList.toggle('open'))));
+const hellos = [['ar','مرحبا'],['fr','Bonjour'],['en','Hello'],['tr','Merhaba'],['de','Hallo']];
+let hi = 0; const bub = document.querySelector('.bubble');
+const nextHello = () => { hi = (hi + 1) % hellos.length; bub.classList.add('sw'); setTimeout(() => { bub.lang = hellos[hi][0]; bub.textContent = hellos[hi][1]; bub.classList.remove('sw'); }, 250); };
+document.querySelector('[data-poly]').addEventListener('click', nextHello);
+if (!reduce) setInterval(nextHello, 2200);
+document.getElementById('diver').innerHTML = body('d2', props.diver[0], props.diver[1]);
+
+
+/* ---------- conceptual illustrations ---------- */
+{
+const L = (s) => `<g font-family="Manrope,sans-serif" font-size="13" font-weight="600" fill="#9fc7c1">${s}</g>`;
+const T = (x, y, t, a = 'middle', f) => `<text x="${x}" y="${y}" text-anchor="${a}"${f ? ` fill="${f}"` : ''}>${t}</text>`;
+const svg = (label, inner) => `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}"><rect x="-400" width="1200" height="240" fill="#0b2e30"/>${inner}</svg>`;
+const poly = (cx, cy, r, n) => Array.from({length: n}, (_, k) => { const a = k / n * Math.PI * 2; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q4-30-2-60" stroke="#2a4a3c" stroke-width="5" fill="none"/>${[-70, -30, 10, 50, 90, 140].map(a => `<path transform="translate(-2 -60) rotate(${a})" d="M0 0Q14-10 30 4Q14-2 0 0Z" fill="#2f5b4f"/>`).join('')}</g>`;
+const wave = (x, y, n) => `M${x} ${y}` + 'q5-6 10 0t10 0'.repeat(n);
+let nn = '';
+const lay = [[226, [54, 94, 134]], [290, [40, 80, 120, 160]], [354, [100]]];
+for (let l = 0; l < 2; l++) for (const a of lay[l][1]) for (const b of lay[l + 1][1]) nn += `<path d="M${lay[l][0]} ${a}L${lay[l + 1][0]} ${b}" stroke="#5fd0c5" stroke-opacity=".3"/>`;
+lay.forEach(([x, ys], l) => ys.forEach(y => nn += `<circle cx="${x}" cy="${y}" r="${l === 2 ? 11 : 8}" fill="${l === 2 ? '#d4552f' : '#5fd0c5'}"/>`));
+let pellets = ''; for (let r = 0; r < 4; r++) for (let c = 0; c < 6 - r; c++) pellets += `<rect x="${190 + c * 10 + r * 5}" y="${190 - r * 8}" width="9" height="6" rx="3" fill="#c89a6a" stroke="#8c6a46" stroke-width=".8"/>`;
+let stream = '';
+for (const y0 of [36, 64, 92, 148, 176, 204]) { const s = y0 < 120 ? -1 : 1, A = 22 * Math.exp(-Math.abs(y0 - 120) / 38); let d = `M0 ${y0}`; for (let x = 10; x <= 400; x += 10) { const g = Math.exp(-(((x - 90) / 42) ** 2)); d += `L${x} ${(y0 + s * A * g + (x > 120 ? Math.sin(x / 26 + (s > 0 ? 3.1 : 0)) * 6 * Math.exp(-Math.abs(y0 - 120) / 50) : 0)).toFixed(1)}`; } stream += `<path class="fl" d="${d}" stroke="#5fd0c5" stroke-opacity=".55" stroke-width="1.6" fill="none"/>`; }
+const vort = (x, y, cw) => `<g transform="translate(${x} ${y})"><g class="${cw ? 'vx' : 'vx rev'}"><path d="M0-14A14 14 0 1 1-14 0" stroke="#d4552f" stroke-width="2.5" fill="none"/><path d="M0-7A7 7 0 1 1-7 0" stroke="#f2b47e" stroke-width="2" fill="none"/></g></g>`;
+const ART = {
+tunur: svg('Concept: solar and wind power feeding electrolysis, methanation and gas export', `
+<circle cx="48" cy="46" r="18" fill="#f2b47e"/><rect x="-400" y="186" width="1200" height="54" fill="#134a4d"/>
+<polygon points="14,182 66,182 80,152 28,152" fill="#1d4f78" stroke="#7fb0c9" stroke-width="1.5"/><path d="M21 167h52M41 152l-13 30M54 152l-13 30M67 152l-13 30" stroke="#7fb0c9" stroke-width="1"/>
+<path d="M108 186V96" stroke="#e6efea" stroke-width="3.5"/>
+<g transform="translate(108 94)"><g class="rot"><path id="tbl" d="M-2.5 0Q-5-18 0-38Q4-18 2.5 0Z" fill="#e6efea"/><use href="#tbl" transform="rotate(120)"/><use href="#tbl" transform="rotate(240)"/><circle r="4" fill="#e6efea"/></g></g>
+<path class="fl" d="M80 168H150M110 150H150" stroke="#f2b47e" stroke-width="2" fill="none"/>
+<rect x="150" y="128" width="54" height="58" rx="7" fill="#d8c7a6"/><path d="M166 138v40M188 138v40" stroke="#0b2e30" stroke-width="3"/>
+<g class="bub" fill="#9ff0e6"><circle cx="166" cy="124" r="3"/><circle cx="188" cy="120" r="2.5"/><circle cx="177" cy="126" r="2"/></g>
+<path class="fl" d="M204 152H236" stroke="#9ff0e6" stroke-width="2.5" fill="none"/>
+<rect x="236" y="118" width="44" height="68" rx="9" fill="#5fd0c5"/><path d="M258 108V166M248 166h20" stroke="#0b2e30" stroke-width="3"/>
+<path d="M292 70q20-4 22 16q-20 4-22-16Z" fill="#7fae6a"/><path class="fl" d="M298 90Q288 102 272 116" stroke="#7fae6a" stroke-width="2" fill="none"/>
+<path d="M280 172h40a9 9 0 0 0 0-18h-28a9 9 0 0 1 0-18h36" stroke="#d8c7a6" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path class="fl" d="M330 136C360 136 366 80 400 66" stroke="#d4552f" stroke-width="4" fill="none"/>
+${L(T(220, 144, 'H₂', 'middle', '#f4f2ec') + T(322, 64, 'CO₂', 'end', '#f4f2ec') + T(362, 116, 'SNG', 'start', '#f4f2ec') + T(62, 214, 'PV + wind') + T(177, 214, 'Electrolysis') + T(282, 214, 'Methanation') + T(372, 214, 'Export'))}`),
+heat: svg('Concept: heat escaping a house, with an RC thermal network', `
+<defs><linearGradient id="hgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4552f" stop-opacity=".6"/><stop offset="1" stop-color="#d4552f" stop-opacity=".12"/></linearGradient></defs>
+<rect x="-400" y="200" width="1200" height="40" fill="#134a4d"/>
+<circle cx="326" cy="46" r="14" fill="#f2b47e"/><path d="M318 66h44a10 10 0 0 0-4-19a14 14 0 0 0-26-2a10 10 0 0 0-14 21Z" fill="#e6efea" opacity=".92"/>
+<path d="M54 200V104L136 50L218 104V200Z" fill="url(#hgr)" stroke="#d8c7a6" stroke-width="8" stroke-linejoin="round"/>
+<rect x="170" y="128" width="30" height="32" fill="#9ff0e6" opacity=".35" stroke="#d8c7a6" stroke-width="3"/>
+<rect x="76" y="122" width="10" height="46" rx="5" fill="none" stroke="#f4f2ec" stroke-width="2"/><rect x="78.5" y="140" width="5" height="28" fill="#d4552f"/><circle cx="81" cy="172" r="8" fill="#d4552f"/>
+<g class="fl" stroke="#d4552f" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="${wave(224, 132, 2)}"/><path d="${wave(224, 170, 2)}"/><path d="M176 60q4-10 14-12t12-12"/><path d="M96 60q-4-10-14-12t-12-12"/></g>
+<g stroke="#e6efea" stroke-width="2" fill="none"><path d="M272 112H290l4-8l8 16l8-16l8 16l4-8H340l4-8l8 16l8-16l8 16l4-8H392"/><path d="M340 112V134M328 134h24M328 142h24M340 142V158M332 158h16M336 163h8"/></g><circle cx="340" cy="112" r="4" fill="#5fd0c5"/>
+${L(T(102, 150, '21 ± 1 °C', 'start', '#f4f2ec') + T(306, 98, 'R') + T(358, 148, 'C', 'start') + T(330, 196, '5R1C network') + T(136, 224, 'EN 12831 heat load'))}`),
+methane: svg('Concept: organic waste in a digester producing methane, predicted by a neural network', `
+<rect x="-400" y="196" width="1200" height="44" fill="#134a4d"/>
+<ellipse cx="36" cy="192" rx="26" ry="11" fill="#6b5a3e"/><path d="M18 184q8-14 18-4q-10 6-18 4Z" fill="#7fae6a"/><path d="M36 180q12-10 18 2q-10 2-18-2Z" fill="#9cc46e"/><circle cx="48" cy="187" r="5" fill="#d4552f"/>
+<path class="fl" d="M62 188H80" stroke="#d8c7a6" stroke-width="2.5"/>
+<path d="M80 196V150Q80 108 132 108Q184 108 184 150V196Z" fill="#d8c7a6"/><path d="M90 196V162H174V196Z" fill="#6b5a3e" opacity=".75"/>
+<g class="bub" fill="#9ff0e6"><circle cx="110" cy="178" r="3"/><circle cx="140" cy="172" r="2.5"/><circle cx="158" cy="182" r="2"/></g>
+<path d="M132 108V74H204" stroke="#d8c7a6" stroke-width="5" fill="none"/><path class="fl" d="M204 74C214 74 214 94 218 94" stroke="#9ff0e6" stroke-width="2" fill="none"/>
+${nn}
+${L(T(150, 66, 'CH₄', 'middle', '#f4f2ec') + T(36, 222, 'Waste', 'middle') + T(132, 222, 'Digester') + T(290, 222, 'ML model') + T(354, 134, 'Yield'))}`),
+cork: svg('Concept: cork residue pressed into pellets that fire a pizza oven', `
+<rect x="-400" y="200" width="1200" height="40" fill="#134a4d"/>
+<path d="M62 200V108h16V200Z" fill="#6b5a4e"/><rect x="62" y="152" width="16" height="48" fill="#c0603a"/>
+<circle cx="70" cy="74" r="34" fill="#2f5b4f"/><circle cx="40" cy="92" r="24" fill="#2f5b4f"/><circle cx="102" cy="92" r="26" fill="#2f5b4f"/><circle cx="78" cy="62" r="16" fill="#3f7356"/>
+<path class="fl" d="M92 186H128" stroke="#d8c7a6" stroke-width="2.5"/>
+<rect x="128" y="160" width="44" height="36" rx="4" fill="#d8c7a6"/><rect x="140" y="140" width="20" height="22" fill="#b59f78"/>
+<path class="fl" d="M150 134q-6-10 0-20t0-20" stroke="#f2b47e" stroke-width="2.5" fill="none"/>
+${pellets}
+<path class="fl" d="M252 186H272" stroke="#d8c7a6" stroke-width="2.5"/>
+<path d="M276 200V160Q276 112 330 112Q384 112 384 160V200Z" fill="#d8c7a6"/><rect x="360" y="92" width="11" height="26" fill="#b59f78"/>
+<path d="M306 200V176Q306 156 330 156Q354 156 354 176V200Z" fill="#1a1410"/>
+<g class="flick"><path d="M316 200q-4-16 8-26q-2 12 6 16q2-10 8-14q4 14-4 24Z" fill="#d4552f"/><path d="M324 200q0-10 6-16q2 8 6 10q0 6-4 6Z" fill="#f2b47e"/></g>
+${L(T(70, 224, 'Cork oak') + T(150, 224, 'Pelletising') + T(222, 224, 'Pellets') + T(330, 224, 'Pizza oven') + T(160, 92, 'losses', 'start', '#f2b47e'))}`),
+course: svg('Concept: efficient frontier and capital market line', `
+<path d="M50 200H380M50 200V30" stroke="#9fc7c1" stroke-width="1.5"/>
+${[[150, 150], [172, 172], [192, 128], [212, 160], [232, 118], [252, 152], [272, 108], [300, 140], [322, 98], [204, 186], [262, 178], [182, 108], [346, 120], [286, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#d8c7a6" opacity=".8"/>`).join('')}
+<path d="M150 196C110 170 110 120 150 96C190 72 260 54 360 44" stroke="#d4552f" stroke-width="3.5" fill="none"/>
+<path class="fl" d="M50 150L300 19" stroke="#9ff0e6" stroke-width="2.5" fill="none"/>
+<circle cx="50" cy="150" r="5" fill="#9ff0e6"/><circle cx="166" cy="89" r="7" fill="#9ff0e6" stroke="#0b2e30" stroke-width="2"/>
+${L(T(374, 222, 'Risk σ', 'end') + T(58, 40, 'Return', 'start') + T(60, 168, 'r<tspan font-size="10" dy="3">f</tspan>', 'start') + T(240, 36, 'CML', 'start', '#9ff0e6') + T(360, 64, 'Efficient frontier', 'end', '#f2b47e'))}`),
+gafsa: svg('Concept: Gafsa hills, palms and a graduation cap', `
+<defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2e30"/><stop offset="1" stop-color="#2f6662"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#gsk)"/><circle cx="296" cy="146" r="30" fill="#f2b47e"/>
+<path d="M0 170C60 140 120 150 180 132C240 116 300 150 400 128V240H0Z" fill="#b59f78"/>
+<path d="M0 200C80 180 160 196 240 180C300 170 350 186 400 178V240H0Z" fill="#d8c7a6"/>
+${palm(70, 196, .9)}${palm(110, 200, .7)}${palm(330, 192, .8)}
+<g transform="translate(150 40) rotate(-10)"><polygon points="0,14 40,0 80,14 40,28" fill="#f4f2ec"/><path d="M20 20v14q20 10 40 0V20" fill="#d8c7a6"/><path d="M40 14L72 24V40" stroke="#d4552f" stroke-width="2.5" fill="none"/><circle cx="72" cy="42" r="4" fill="#d4552f"/></g>`),
+prep: svg('Concept: a notebook of equations and a 3D printer', `
+<g transform="rotate(-4 115 120)"><rect x="30" y="42" width="170" height="160" rx="8" fill="#f4f2ec"/>${[78, 108, 138, 168].map(y => `<path d="M44 ${y + 8}H186" stroke="#d3d6cc"/>`).join('')}
+<g font-family="Manrope,sans-serif" font-size="15" font-weight="600" fill="#0b2e30"><text x="44" y="80">∂u/∂t + (u·∇)u = −∇p/ρ</text><text x="44" y="110">∮ B·dl = μ₀I</text><text x="44" y="140">η = W / Q<tspan dy="4" font-size="11">in</tspan></text><text x="44" y="170">PV = nRT</text></g><circle cx="176" cy="138" r="14" fill="none" stroke="#d4552f" stroke-width="2.5"/></g>
+<rect x="232" y="44" width="140" height="152" rx="6" fill="none" stroke="#d8c7a6" stroke-width="5"/><path d="M236 100H368" stroke="#9fc7c1" stroke-width="3"/>
+<rect x="250" y="178" width="104" height="8" fill="#d8c7a6"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect y="${172 - i * 5}" width="${32 - i * 2}" height="4.4" x="${290 + i}" fill="#5fd0c5" opacity="${.6 + i * .07}"/>`).join('')}
+<g class="noz"><rect x="262" y="92" width="24" height="20" rx="3" fill="#d4552f"/><path d="M270 112h8l-4 7Z" fill="#f2b47e"/></g>`),
+med: svg('Concept: a hydrogen corridor from Tunisia north to Europe', `
+<rect width="400" height="240" fill="#134a4d"/>
+<path d="M0 0H400V40C340 60 300 30 250 52C230 62 214 90 196 98C188 80 200 60 170 50C120 36 60 58 0 48Z" fill="#d8c7a6" opacity=".92"/>
+<path d="M0 240V170C60 160 110 186 150 176C180 168 196 150 214 160C232 170 260 190 300 184C340 178 370 196 400 190V240Z" fill="#d8c7a6"/>
+${[250, 274, 298].map(x => `<polygon points="${x},214 ${x + 18},214 ${x + 24},202 ${x + 6},202" fill="#1d4f78" stroke="#7fb0c9"/>`).join('')}
+<circle cx="350" cy="120" r="16" fill="#f2b47e" opacity=".9"/>
+<path class="fl" d="M214 196C214 150 200 130 198 98C196 60 210 30 214 0" stroke="#d4552f" stroke-width="3.5" fill="none"/>
+${L(T(224, 134, 'H₂ north', 'start', '#f4f2ec') + T(330, 24, 'Europe', 'middle', '#0b2e30') + T(110, 214, 'Tunisia', 'middle', '#0b2e30'))}`),
+now: svg('Concept: the Aghlabid basins seen from above and a building losing heat', `
+<rect y="0" width="400" height="240" fill="#a58a68"/>
+<polygon points="${poly(110, 132, 82, 48)}" fill="#d8c7a6"/><polygon points="${poly(110, 132, 72, 48)}" fill="#1a6c6c"/>
+<polygon points="${poly(212, 50, 30, 17)}" fill="#d8c7a6"/><polygon points="${poly(212, 50, 23, 17)}" fill="#1a6c6c"/><path d="M190 70L168 86" stroke="#d8c7a6" stroke-width="8"/>
+${[18, 36, 54].map(r => `<circle class="fl" cx="110" cy="132" r="${r}" stroke="#9ff0e6" stroke-width="1.5" fill="none"/>`).join('')}
+<rect x="262" y="70" width="128" height="170" fill="#0b2e30"/>
+<path d="M286 210V130L322 104L358 130V210Z" fill="#d4552f" fill-opacity=".35" stroke="#d8c7a6" stroke-width="5" stroke-linejoin="round"/>
+<g class="fl" stroke="#d4552f" stroke-width="2.5" fill="none"><path d="${wave(360, 150, 1)}"/><path d="${wave(360, 180, 1)}"/></g>`),
+karman: svg('Concept: flow past a cylinder forming a Kármán vortex street', `
+${stream}<circle cx="90" cy="120" r="18" fill="#d8c7a6"/>
+${vort(160, 104, true)}${vort(214, 136, false)}${vort(268, 104, true)}${vort(322, 136, false)}${vort(376, 104, true)}
+${L(T(20, 226, 'Re ≈ 100 · vortex shedding', 'start'))}`)
+};
+document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art] || ''; if (el.closest('.card')) el.firstElementChild.setAttribute('preserveAspectRatio', 'xMidYMid meet'); });
+}
+
+/* ---------- marquee ---------- */
+const fill = (el, w) => { el.innerHTML = [...w, ...w].map(x => `<span>${x}</span>`).join(''); };
+fill(document.getElementById('r1'), ['Fluid mechanics','Green hydrogen','Heat transfer','Python','MATLAB','Smart grids','Machine learning','Techno-economics','Bioenergy','3D printing']);
+fill(document.getElementById('r2'), ['EN 12831','Methanation','LCOH','Electrolysis','RC networks','PSIM','Inverters','IoT','Forecasting','Hydraulics']);
+
+/* ---------- statement words ---------- */
+const sp = document.getElementById('stmtp');
+const toks = [];
+sp.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(w => toks.push([w, false])); else toks.push([n.textContent, true]); });
+sp.innerHTML = toks.map(([w, h]) => /^\s+$/.test(w) || !w ? w : `<span class="${h ? 'hl' : ''}">${w}</span>`).join('');
+const words = [...sp.querySelectorAll('span')];
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+/* ---------- story stream ---------- */
+const story = document.getElementById('story'), track = document.getElementById('track'), river = document.getElementById('river');
+let horiz = false, riverPath = null, riverLen = 0, drop = null;
+function layoutStory() {
+  horiz = innerWidth > 760 && innerHeight > 560 && !reduce;
+  story.classList.toggle('h', horiz);
+  if (!horiz) { story.style.height = ''; track.style.transform = ''; return; }
+  const W = track.scrollWidth;
+  story.style.height = (W - innerWidth + innerHeight) + 'px';
+  river.setAttribute('width', W); river.setAttribute('height', 140); river.style.width = W + 'px';
+  let d = 'M0 76'; for (let x = 0; x < W; x += 320) d += ` C${x + 110} 40,${x + 210} 112,${x + 320} 76`;
+  river.innerHTML = `<path d="${d}" stroke="rgba(95,208,197,.14)" stroke-width="18" fill="none"/><path id="rp" d="${d}" stroke="#5fd0c5" stroke-width="2" fill="none" stroke-dasharray="6 10"/><circle id="drop" r="9" fill="#d4552f"/><circle id="halo" r="18" fill="rgba(212,85,47,.25)"/>`;
+  riverPath = river.querySelector('#rp'); riverLen = riverPath.getTotalLength(); drop = [river.querySelector('#drop'), river.querySelector('#halo')];
+}
+
+/* ---------- scroll-driven pieces ---------- */
+const prog = document.getElementById('prog'), dsec = document.getElementById('depth'), dnum = document.getElementById('dnum'), diver = document.getElementById('diver'), meter = document.getElementById('meter');
+const stops = [0, 10, 40, 200];
+const c0 = [13, 74, 80], c1 = [2, 11, 12];
+let ticking = false;
+function update() {
+  ticking = false;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  const sr = sp.getBoundingClientRect();
+  const sp1 = clamp((innerHeight * .85 - sr.top) / (sr.height + innerHeight * .35), 0, 1);
+  const lit = Math.floor(sp1 * words.length * 1.15);
+  words.forEach((w, i) => w.classList.toggle('on', reduce || i < lit));
+  const dr = dsec.getBoundingClientRect();
+  const p = clamp(-dr.top / Math.max(1, dr.height - innerHeight), 0, 1);
+  const seg = Math.min(2.999, p * 3), si = Math.floor(seg), f = seg - si;
+  dnum.textContent = Math.round(stops[si] + (stops[si + 1] - stops[si]) * f);
+  diver.style.top = (p * 100) + '%';
+  dsec.style.background = `rgb(${c0.map((v, i) => Math.round(v + (c1[i] - v) * p)).join(',')})`;
+  if (horiz && riverPath) {
+    const r = story.getBoundingClientRect();
+    const q = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+    const dist = track.scrollWidth - innerWidth;
+    track.style.transform = `translate3d(${-q * dist}px,0,0)`;
+    const pt = riverPath.getPointAtLength(clamp(innerWidth * .5 + q * dist, 0, riverLen));
+    drop.forEach(c => { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+  }
+}
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', () => { layoutStory(); onScroll(); });
+layoutStory(); update();
+document.fonts && document.fonts.ready.then(() => { layoutStory(); update(); });
+
+/* ---------- tilt, cursor, magnetic ---------- */
+if (fine && !reduce) document.querySelectorAll('.tilt').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+    c.style.transform = `rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg)`;
+  });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+const cur = document.getElementById('cur');
+if (fine) {
+  addEventListener('pointermove', e => { cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, {passive: true});
+  document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.card,input,[data-poly]')));
+  if (!reduce) document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
+const copyBtn = document.getElementById('copy');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('hibaghrib2@gmail.com'); copyBtn.textContent = 'Copied'; } catch (err) { copyBtn.textContent = 'hibaghrib2@gmail.com'; }
+  setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2200);
+});
+
+/* ---------- wind calculator ---------- */
+const wind = {v: 9};
+
+/* ---------- 3D: wind farm hero ---------- */
+const hero = document.getElementById('hero');
+if (window.THREE) { try { heroScene(); } catch (e) { console.log(e); } try { basinScene(); } catch (e) { console.log(e); } }
+
+function heroScene() {
+  const T = THREE, canvas = document.getElementById('sky');
+  const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new T.Scene(); scene.fog = new T.Fog(0xc98a68, 22, 75);
+  const camera = new T.PerspectiveCamera(40, 1, .1, 200);
+  scene.add(new T.HemisphereLight(0xbfe6e0, 0x4a3a2a, .75));
+  const sun = new T.DirectionalLight(0xffb98a, 1.25); sun.position.set(-20, 10, -30); scene.add(sun);
+  const fillL = new T.DirectionalLight(0x9fd6d0, .45); fillL.position.set(10, 12, 14); scene.add(fillL);
+  const hgt = (x, z) => 1.3 * Math.sin(x * .09 + .5) * Math.cos(z * .11) + .7 * Math.sin(x * .23 + z * .17) + Math.max(0, -z - 12) * .09 - 1.4;
+  const tg = new T.PlaneGeometry(160, 90, 150, 80); tg.rotateX(-Math.PI / 2); tg.translate(0, 0, -25);
+  const tp = tg.attributes.position;
+  for (let i = 0; i < tp.count; i++) tp.setY(i, hgt(tp.getX(i), tp.getZ(i)));
+  tg.computeVertexNormals();
+  scene.add(new T.Mesh(tg, new T.MeshStandardMaterial({color: 0x6d6c48, roughness: 1, flatShading: true})));
+
+  const white = new T.MeshStandardMaterial({color: 0xeef2f0, roughness: .45});
+  const rotors = [];
+  function turbine(x, z, s, yaw) {
+    const g = new T.Group(), H = 8 * s;
+    const tw = new T.Mesh(new T.CylinderGeometry(.12 * s, .3 * s, H, 14), white); tw.position.y = H / 2; g.add(tw);
+    const nc = new T.Mesh(new T.BoxGeometry(.5 * s, .48 * s, 1.2 * s), white); nc.position.set(0, H, -.2 * s); g.add(nc);
+    const rotor = new T.Group(); rotor.position.set(0, H, .45 * s); g.add(rotor);
+    rotor.add(new T.Mesh(new T.SphereGeometry(.26 * s, 16, 12), white));
+    const bg = new T.CylinderGeometry(.04 * s, .22 * s, 4.4 * s, 5); bg.scale(1, 1, .3); bg.translate(0, 2.3 * s, 0);
+    for (let k = 0; k < 3; k++) { const b = new T.Mesh(bg, white); b.rotation.z = k * 2 * Math.PI / 3; rotor.add(b); }
+    rotor.rotation.z = Math.random() * 6;
+    g.position.set(x, hgt(x, z) - .1, z); g.rotation.y = yaw; scene.add(g); rotors.push(rotor);
+  }
+  [[7, -5, 1, -.45], [15, -15, .95, -.5], [-3, -21, .9, -.4], [23, -26, .85, -.5], [-13, -30, .85, -.35], [4, -38, .8, -.45], [-24, -42, .8, -.4], [30, -45, .8, -.5]].forEach(a => turbine(...a));
+
+  const cv = document.createElement('canvas'); cv.width = 96; cv.height = 64; const cx = cv.getContext('2d');
+  cx.fillStyle = '#14344f'; cx.fillRect(0, 0, 96, 64); cx.strokeStyle = '#7fb0c9'; cx.lineWidth = 1.2;
+  for (let x = 0; x <= 96; x += 16) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, 64); cx.stroke(); }
+  for (let y = 0; y <= 64; y += 16) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(96, y); cx.stroke(); }
+  const pm = new T.MeshStandardMaterial({map: new T.CanvasTexture(cv), metalness: .55, roughness: .28});
+  const pg = new T.BoxGeometry(1.5, .06, 1); const rows = 3, cols = 7;
+  const panels = new T.InstancedMesh(pg, pm, rows * cols); const d = new T.Object3D(); let n = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = 3.4 + c * 1.75, z = 3.2 + r * 1.6; d.position.set(x, hgt(x, z) + .7, z); d.rotation.set(.5, -.15, 0); d.updateMatrix(); panels.setMatrixAt(n++, d.matrix);
+  }
+  scene.add(panels);
+
+  /* streamlines: potential flow around the cursor */
+  const N = 430, P = new Float32Array(N * 3), seg = new Float32Array(N * 6), col = new Float32Array(N * 6), seed = new Float32Array(N);
+  const spawn = (i, anyX) => { P[i * 3] = anyX ? -32 + Math.random() * 66 : -32 - Math.random() * 4; P[i * 3 + 1] = .4 + Math.random() * 11; P[i * 3 + 2] = -28 + Math.random() * 36; seed[i] = Math.random() * 6.28; };
+  for (let i = 0; i < N; i++) { spawn(i, true); col.set([.85, 1, .97, 0, 0, 0], i * 6); }
+  const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(seg, 3)); lg.setAttribute('color', new T.BufferAttribute(col, 3));
+  scene.add(new T.LineSegments(lg, new T.LineBasicMaterial({vertexColors: true, transparent: true, opacity: .7, blending: T.AdditiveBlending, depthWrite: false})));
+  const mouse = {x: 9, y: 9, on: false}, tv = new T.Vector3();
+  hero.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse.x = (e.clientX - r.left) / r.width * 2 - 1; mouse.y = -(e.clientY - r.top) / r.height * 2 + 1; mouse.on = true; }, {passive: true});
+  hero.addEventListener('pointerleave', () => { mouse.on = false; });
+
+  const size = () => { const w = hero.clientWidth, h = hero.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 58 : 40; camera.updateProjectionMatrix(); };
+  new ResizeObserver(size).observe(hero); size();
+  let visible = true, prev = performance.now(), omega = 1, t = 0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !reduce) { prev = performance.now(); requestAnimationFrame(loop); } }).observe(hero);
+  const look = new T.Vector3();
+  function frame(now) {
+    const dt = Math.min((now - prev) / 1000, .05); prev = now; t += dt;
+    const v = wind.v, target = v < 3 || v >= 25 ? 0 : 1.7 * Math.min(v, 10.5) / 10.5;
+    omega += (target - omega) * Math.min(1, dt * 1.5);
+    rotors.forEach((r, i) => { r.rotation.z -= omega * dt * (1 - i * .03); });
+    const U = (v >= 25 ? 25 : Math.max(v, .6)) * .55 + .5, asp = camera.aspect, R2 = .028;
+    for (let i = 0; i < N; i++) {
+      const o = i * 3; tv.set(P[o], P[o + 1], P[o + 2]).project(camera);
+      let u = 1, w = .06 * Math.sin(t * .8 + seed[i]);
+      if (mouse.on) {
+        const dx = (tv.x - mouse.x) * asp, dy = tv.y - mouse.y, r2 = dx * dx + dy * dy;
+        if (r2 < .6) {
+          if (r2 < R2) { const r = Math.sqrt(r2) || .001; u = .3; w = dy / r * 1.8; }
+          else { const r4 = r2 * r2; u = 1 - R2 * (dx * dx - dy * dy) / r4; w += -2 * R2 * dx * dy / r4; }
+        }
+      }
+      const vx = U * u, vy = U * w * 1.6;
+      P[o] += vx * dt; P[o + 1] += vy * dt;
+      if (P[o] > 36 || P[o + 1] < -1 || P[o + 1] > 16) spawn(i, false);
+      const k = i * 6, L = .1 + .045 * U;
+      seg[k] = P[o]; seg[k + 1] = P[o + 1]; seg[k + 2] = P[o + 2];
+      seg[k + 3] = P[o] - vx * L; seg[k + 4] = P[o + 1] - vy * L; seg[k + 5] = P[o + 2];
+    }
+    lg.attributes.position.needsUpdate = true;
+    const s = Math.min(scrollY / innerHeight, 1), narrow = camera.aspect < 1;
+    camera.position.set(narrow ? 3 : 0, (narrow ? 4 : 3.2) + s * 2, (narrow ? 20 : 16) - s * 3);
+    look.set(narrow ? 6 : 3, 4.4 - s, -8); camera.lookAt(look);
+    renderer.render(scene, camera);
+  }
+  function loop(now) { if (!visible) return; frame(now); requestAnimationFrame(loop); }
+  if (reduce) { for (let i = 0; i < 40; i++) frame(prev + 16 * (i + 1)); } else requestAnimationFrame(loop);
+}
+
+/* ---------- 3D: Aghlabid basins ---------- */
+function basinScene() {
+  const T = THREE, canvas = document.getElementById('basin'), box = canvas.parentElement;
+  const renderer = new T.WebGLRenderer({canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x0a2527, 1);
+  const scene = new T.Scene(); scene.fog = new T.Fog(0x0a2527, 10, 26);
+  const camera = new T.PerspectiveCamera(36, 1, .1, 100);
+  scene.add(new T.HemisphereLight(0x9fd6d0, 0x3a2a1c, .6));
+  const sun = new T.DirectionalLight(0xffc59a, 1.15); sun.position.set(-6, 5, 4); scene.add(sun);
+  const stone = new T.MeshStandardMaterial({color: 0xd8c7a6, roughness: .95, flatShading: true});
+  const ground = new T.Mesh(new T.PlaneGeometry(90, 90), new T.MeshStandardMaterial({color: 0x9c8263, roughness: 1}));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -.2; scene.add(ground);
+  const B = {x: 0, z: 0, a: 3, n: 48}, S = {x: 4.3, z: -2.6, a: 1.15, n: 17};
+  function basin(o, thick, every) {
+    const c = o.a / Math.cos(Math.PI / o.n), co = c + thick, sh = new T.Shape(), hole = new T.Path();
+    for (let k = 0; k <= o.n; k++) { const t = k / o.n * Math.PI * 2;
+      k ? sh.lineTo(co * Math.cos(t), co * Math.sin(t)) : sh.moveTo(co, 0);
+      k ? hole.lineTo(c * Math.cos(t), c * Math.sin(t)) : hole.moveTo(c, 0); }
+    sh.holes.push(hole);
+    const g = new T.ExtrudeGeometry(sh, {depth: .9, bevelEnabled: false, curveSegments: 1}); g.rotateX(-Math.PI / 2); g.translate(0, -.6, 0);
+    const m = new T.Mesh(g, stone); m.position.set(o.x, 0, o.z); scene.add(m);
+    const count = Math.ceil(o.n / every), inst = new T.InstancedMesh(new T.CylinderGeometry(thick * .42, thick * .5, .95, 10), stone, count), d = new T.Object3D();
+    for (let i = 0; i < count; i++) { const t = i * every / o.n * Math.PI * 2; d.position.set(o.x + co * Math.cos(t), -.15, o.z - co * Math.sin(t)); d.updateMatrix(); inst.setMatrixAt(i, d.matrix); }
+    scene.add(inst);
+  }
+  basin(B, .34, 2); basin(S, .26, 1);
+  const dir = new T.Vector2(S.x - B.x, S.z - B.z).normalize(), chLen = Math.hypot(S.x - B.x, S.z - B.z) - B.a - S.a;
+  const ch = new T.Mesh(new T.BoxGeometry(chLen + .3, .25, .3), stone);
+  ch.position.set(B.x + dir.x * (B.a + chLen / 2), .2, B.z + dir.y * (B.a + chLen / 2)); ch.rotation.y = -Math.atan2(dir.y, dir.x); scene.add(ch);
+  const wg = new T.PlaneGeometry(8.8, 7, 200, 160); wg.translate(1.2, .35, 0);
+  const rip = [0, 1, 2, 3].map(() => new T.Vector3(0, 0, -99));
+  const U = {uTime: {value: 0}, uR: {value: rip}, uB: {value: new T.Vector2(B.x, -B.z)}, uS: {value: new T.Vector2(S.x, -S.z)}, uRB: {value: B.a * .995}, uRS: {value: S.a * .99}, uDeep: {value: new T.Color(0x0a4248)}, uShallow: {value: new T.Color(0x4fd1c5)}};
+  const water = new T.Mesh(wg, new T.ShaderMaterial({uniforms: U, extensions: {derivatives: true},
+    vertexShader: `uniform float uTime; uniform vec3 uR[4]; uniform vec2 uB; uniform vec2 uS; varying vec2 vP; varying float vH;
+      float h(vec2 p){ float d=length(p-uB); float w=sin(d*3.2-uTime*1.4)*0.03+sin(p.x*2.1+uTime*0.9)*0.018+sin(p.y*2.7-uTime*1.1)*0.018;
+        w+=sin(length(p-uS)*6.0-uTime*2.0)*0.02;
+        for(int i=0;i<4;i++){ float md=length(p-uR[i].xy); float age=uTime-uR[i].z; if(age>0.0&&age<6.0){ w+=sin(md*8.0-age*6.0)*0.09*exp(-md*1.1)*exp(-age*0.9)*smoothstep(0.0,0.3,age*6.0-md);} }
+        return w; }
+      void main(){ vec3 pos=position; pos.z+=h(pos.xy); vP=pos.xy; vH=pos.z; gl_Position=projectionMatrix*modelViewMatrix*vec4(pos,1.0); }`,
+    fragmentShader: `uniform float uTime; uniform vec2 uB; uniform vec2 uS; uniform float uRB; uniform float uRS; uniform vec3 uDeep; uniform vec3 uShallow;
+      varying vec2 vP; varying float vH;
+      void main(){ float dB=length(vP-uB); float dS=length(vP-uS); bool inB=dB<uRB; bool inS=dS<uRS; if(!inB&&!inS) discard;
+        vec3 p=vec3(vP,vH); vec3 n=normalize(cross(dFdx(p),dFdy(p))); if(n.z<0.0) n=-n;
+        vec3 L=normalize(vec3(-0.6,-0.4,0.5)); vec3 V=normalize(vec3(-0.22,-0.8,0.58)); vec3 H=normalize(L+V);
+        float dif=clamp(dot(n,L),0.0,1.0); float spec=pow(clamp(dot(n,H),0.0,1.0),70.0);
+        vec2 c=inB?uB:uS; float r=inB?dB:dS; float R=inB?uRB:uRS; float ang=atan(vP.y-c.y,vP.x-c.x);
+        float sw=smoothstep(0.8,1.0,sin(ang*14.0+r*5.0-uTime*0.9));
+        vec3 col=mix(uDeep,uShallow,clamp(vH*5.0+0.4,0.0,1.0));
+        col=col*(0.5+0.65*dif)+spec*vec3(1.0,0.92,0.82)*0.95+sw*0.07*uShallow;
+        col=mix(col,vec3(0.86,0.95,0.92),smoothstep(R-0.14,R,r)*0.45);
+        gl_FragColor=vec4(col,1.0); }`}));
+  water.rotation.x = -Math.PI / 2; scene.add(water);
+  const N1 = 800, N2 = 200, N = N1 + N2, pos = new Float32Array(N * 3), rad = new Float32Array(N), ang = new Float32Array(N);
+  for (let i = 0; i < N; i++) { rad[i] = Math.sqrt(Math.random()) * (i < N1 ? B.a * .93 : S.a * .88) + .05; ang[i] = Math.random() * 6.28; }
+  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+  scene.add(new T.Points(pg, new T.PointsMaterial({color: 0xbff5ee, size: .045, transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false})));
+  const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 1, 0), 0), hit = new T.Vector3(), m = new T.Vector2();
+  let ri = 0, last = 0, auto = 1.2;
+  const drop = (x, z, t) => { rip[ri].set(x, -z, t); ri = (ri + 1) % 4; };
+  const inside = (x, z) => Math.hypot(x - B.x, z - B.z) < B.a || Math.hypot(x - S.x, z - S.z) < S.a;
+  const poke = (e, force) => { const r = canvas.getBoundingClientRect(); m.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    const t = U.uTime.value; if (!force && t - last < .35) return; ray.setFromCamera(m, camera);
+    if (ray.ray.intersectPlane(plane, hit) && inside(hit.x, hit.z)) { drop(hit.x, hit.z, t); last = t; } };
+  canvas.addEventListener('pointermove', e => poke(e, false), {passive: true});
+  canvas.addEventListener('pointerdown', e => poke(e, true), {passive: true});
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  new ResizeObserver(() => { size(); if (reduce) frame(5000); }).observe(box); size();
+  let visible = false, t0 = performance.now(), prev = t0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !reduce) { prev = performance.now(); requestAnimationFrame(loop); } }).observe(box);
+  camera.position.set(-1.4, 9.4, 9.6); camera.lookAt(1.9, 0, -1);
+  function frame(now) {
+    const t = (now - t0) / 1000, dt = Math.min((now - prev) / 1000, .05); prev = now; U.uTime.value = t;
+    if (t > auto) { const a = Math.random() * 6.28, r = Math.random() * 2.4; drop(B.x + Math.cos(a) * r, B.z + Math.sin(a) * r, t); auto = t + 2.2 + Math.random() * 1.5; }
+    for (let i = 0; i < N; i++) { const o = i < N1 ? B : S; ang[i] += dt * (i < N1 ? .32 : .6) / (.35 + rad[i]);
+      pos[i * 3] = o.x + rad[i] * Math.cos(ang[i]); pos[i * 3 + 1] = .07 + Math.sin(rad[i] * 3 - t * 1.4) * .03; pos[i * 3 + 2] = o.z + rad[i] * Math.sin(ang[i]); }
+    pg.attributes.position.needsUpdate = true; renderer.render(scene, camera);
+  }
+  function loop(now) { if (!visible) return; frame(now); requestAnimationFrame(loop); }
+  if (reduce) frame(t0 + 5000);
+}
+}
+</script>
+</body>
+</html>
